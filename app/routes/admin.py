@@ -503,9 +503,9 @@ def certifications_delete(cert_id):
 # ═════════════════════════════════════════════════════════════
 # EXPERIENCE
 # ═════════════════════════════════════════════════════════════
-@admin_bp.route("/blog")
+@admin_bp.route("/experiences")
 @login_required
-def experience_list():
+def experiences_list():
     experiences = Experience.query.order_by(Experience.display_order.asc()).all()
     return render_template('admin/experiences_list.html',experiences=experiences)
 @admin_bp.route('/experiences/add',methods=['GET','POST'])
@@ -523,7 +523,7 @@ def experience_add():
         db.session.add(new_exp)
         db.session.commit()
         flash('Experience added successfully!','success')
-        return redirect(url_for('admin.experience_list'))
+        return redirect(url_for('admin.experiences_list'))
     return render_template('admin/experience_form.html',experience=None)
 
 @admin_bp.route('/experiences/edit/<int:id>', methods=['GET', 'POST'])

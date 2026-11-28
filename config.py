@@ -15,11 +15,11 @@ class Config:
         "DATABASE_URL", "sqlite:///" + os.path.join(basedir, "instance", "portfolio.db")
     )
     
-    # Fix for SQLAlchemy driver mismatch (forces psycopg2)
+    # Force SQLAlchemy to use the psycopg2 driver
     if _db_url.startswith("postgres://"):
-        _db_url = _db_url.replace("postgres://", "postgresql://", 1)
-    elif _db_url.startswith("postgresql+psycopg://"):
-        _db_url = _db_url.replace("postgresql+psycopg://", "postgresql://", 1)
+        _db_url = _db_url.replace("postgres://", "postgresql+psycopg2://", 1)
+    elif _db_url.startswith("postgresql://"):
+        _db_url = _db_url.replace("postgresql://", "postgresql+psycopg2://", 1)
 
     SQLALCHEMY_DATABASE_URI = _db_url
     SQLALCHEMY_TRACK_MODIFICATIONS = False

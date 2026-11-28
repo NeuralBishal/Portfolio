@@ -177,7 +177,7 @@ class Experience(db.Model):
     company = db.Column(db.String(150), nullable=False)
     duration = db.Column(db.String(100), nullable=False)
     description = db.Column(db.Text, nullable=False)
-    tech_Stack = db.Column(db.String(255), nullable=True)
+    tech_stack = db.Column(db.String(255), nullable=True)
     display_order = db.Column(db.Integer, default=0)
 
     def __repr__(self):
