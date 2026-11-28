@@ -166,7 +166,23 @@ class Certification(db.Model):
     image_url = db.Column(db.String(500), default="")      # ← ADD THIS
     display_order = db.Column(db.Integer, default=0)
 
+# ─────────────────────────────────────────────────────────────
+# 8. EXPERIENCE
+# ─────────────────────────────────────────────────────────────
+class Experience(db.Model):
+    __tablename__ = 'experience'
 
+    id = db.Column(db.Integer, primary_key=True)
+    role = db.Column(db.String(150), nullable=False)
+    company = db.Column(db.String(150), nullable=False)
+    duration = db.Column(db.String(100), nullable=False)
+    description = db.Column(db.Text, nullable=False)
+    tech_Stack = db.Column(db.String(255), nullable=True)
+    display_order = db.Column(db.Integer, default=0)
+
+    def __repr__(self):
+        return f"<Experience {self.role} at {self.company}>"
+    
 # ─────────────────────────────────────────────────────────────
 # 8. LEARNING ITEM (Currently Learning)
 # ─────────────────────────────────────────────────────────────

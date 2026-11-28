@@ -1,0 +1,36 @@
+{% extends 'admin/base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Manage Experience</h2>
+    <a href="{{ url_for('admin.experience_add') }}" class="btn btn-primary">Add Experience</a>
+</div>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Order</th>
+            <th>Role</th>
+            <th>Company</th>
+            <th>Duration</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for exp in experiences %}
+        <tr>
+            <td>{{ exp.display_order }}</td>
+            <td>{{ exp.role }}</td>
+            <td>{{ exp.company }}</td>
+            <td>{{ exp.duration }}</td>
+            <td>
+                <a href="{{ url_for('admin.experience_edit', id=exp.id) }}" class="btn btn-sm btn-warning">Edit</a>
+                <form action="{{ url_for('admin.experience_delete', id=exp.id) }}" method="POST" style="display:inline;">
+                    <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Delete this experience?');">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

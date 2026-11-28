@@ -558,3 +558,128 @@ img { max-width: 100%; height: auto; display: block; }
     object-fit: contain;
     border-radius: 6px;
 }
+
+/* ─────────────────────────────────────────────────────────────
+   Experience / Timeline Section
+   ───────────────────────────────────────────────────────────── */
+
+.timeline {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+/* The vertical green line */
+.timeline::before {
+    content: '';
+    position: absolute;
+    width: 3px;
+    background: var(--green-200);
+    top: 0;
+    bottom: 0;
+    left: 20px;
+    border-radius: 2px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 40px;
+    padding-left: 60px;
+}
+
+.timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+/* The green dot */
+.timeline-dot {
+    position: absolute;
+    left: 12px;
+    top: 6px;
+    width: 18px;
+    height: 18px;
+    background: var(--white);
+    border: 3px solid var(--green-500);
+    border-radius: 50%;
+    z-index: 1;
+    box-shadow: 0 0 0 4px var(--bg); /* Gives a clean cutout effect over the line */
+}
+
+/* The card holding the experience info */
+.timeline-content {
+    background: var(--white);
+    padding: 24px;
+    border-radius: var(--radius);
+    border: 1px solid var(--ink-200);
+    box-shadow: var(--shadow);
+    transition: all .2s ease;
+}
+
+.timeline-content:hover {
+    border-color: var(--green-400);
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+}
+
+.timeline-content h3 {
+    margin-top: 0;
+    margin-bottom: 4px;
+    font-size: 1.2rem;
+    color: var(--ink-900);
+}
+
+.timeline-content h4 {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--green-700);
+    margin-bottom: 16px;
+}
+
+.timeline-content .duration {
+    color: var(--ink-500);
+    font-weight: 400;
+    font-size: 0.85rem;
+}
+
+.timeline-content p {
+    color: var(--ink-700);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 16px;
+    white-space: pre-line; /* This ensures the bullet points from your textarea render correctly */
+}
+
+/* Tech stack pills */
+.tech-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tech-stack .badge {
+    background: var(--green-100);
+    color: var(--green-800);
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+}
+
+/* Mobile adjustments */
+@media (max-width: 720px) {
+    .timeline::before {
+        left: 15px;
+    }
+    .timeline-dot {
+        left: 7px;
+        width: 16px;
+        height: 16px;
+    }
+    .timeline-item {
+        padding-left: 45px;
+    }
+    .timeline-content {
+        padding: 18px;
+    }
+}

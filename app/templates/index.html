@@ -75,9 +75,41 @@
     </div>
 </section>
 
+<!-- ── EXPERIENCE ── -->
+{% if experiences %}
+<section class="section" id="experience">
+    <div class="container">
+        <div class="section-header">
+            <span class="eyebrow">My Journey</span>
+            <h2>Work Experience</h2>
+        </div>
+
+        <div class="timeline">
+            {% for exp in experiences %}
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>{{ exp.role }}</h3>
+                    <h4>{{ exp.company }} <span class="duration">| {{ exp.duration }}</span></h4>
+                    <p>{{ exp.description }}</p>
+                    {% if exp.tech_stack %}
+                    <div class="tech-stack">
+                        {% for tech in exp.tech_stack.split(',') %}
+                        <span class="badge">{{ tech.strip() }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
 <!-- ── FEATURED PROJECTS ── -->
 {% if projects %}
-<section class="section" id="projects">
+<section class="section section--alt" id="projects">
     <div class="container">
         <div class="section-header">
             <span class="eyebrow">Portfolio</span>
@@ -100,7 +132,7 @@
 
 <!-- ── OPEN SOURCE ── -->
 {% if resources %}
-<section class="section section--alt" id="resources">
+<section class="section" id="resources">
     <div class="container">
         <div class="section-header">
             <span class="eyebrow">Open Source & Resources</span>
@@ -122,7 +154,7 @@
 {% endif %}
 
 <!-- ── CTA ── -->
-<section class="section">
+<section class="section section--alt">
     <div class="container text-center">
         <h2>Let's connect</h2>
         <p class="muted">Always open to collaborating on interesting projects or internships.</p>

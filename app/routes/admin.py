@@ -11,7 +11,7 @@ from werkzeug.security import check_password_hash, generate_password_hash
 
 from app.models import (
     db, AdminUser, SiteConfig,
-    Project, Resource, Skill, Education, Certification,
+    Project, Resource, Skill, Education, Certification, Experience,
     LearningItem, BlogPost, ContactMessage,
 )
 from app.storage import save_file, delete_file
@@ -500,7 +500,56 @@ def certifications_delete(cert_id):
     flash("Certification deleted.", "info")
     return redirect(url_for("admin.certifications_list"))
 
+# ═════════════════════════════════════════════════════════════
+# EXPERIENCE
+# ═════════════════════════════════════════════════════════════
+@admin_bp.route("/blog")
+@login_required
+def experience_list():
+    experiences = Experience.query.order_by(Experience.display_order.asc()).all()
+    return render_template('admin/experiences_list.html',experiences=experiences)
+@admin_bp.route('/experiences/add',methods=['GET','POST'])
+@login_required
+def experience_add():
+    if request.method == 'POST':
+        new_exp = Experience(
+            role=request.form.get('role'),
+            company=request.form.get('company'),
+            duration=request.form.get('duration'),
+            description=request.form.get('description'),
+            tech_stack=request.form.get('tech_stack'),
+            display_order=int(request.form.get('display_order',0))
+        )
+        db.session.add(new_exp)
+        db.session.commit()
+        flash('Experience added successfully!','success')
+        return redirect(url_for('admin.experience_list'))
+    return render_template('admin/experience_form.html',experience=None)
 
+@admin_bp.route('/experiences/edit/<int:id>', methods=['GET', 'POST'])
+@login_required
+def experience_edit(id):
+    experience = Experience.query.get_or_404(id)
+    if request.method == 'POST':
+        experience.role = request.form.get('role')
+        experience.company = request.form.get('company')
+        experience.duration = request.form.get('duration')
+        experience.description = request.form.get('description')
+        experience.tech_stack = request.form.get('tech_stack')
+        experience.display_order = int(request.form.get('display_order', 0))
+        db.session.commit()
+        flash('Experience updated!', 'success')
+        return redirect(url_for('admin.experiences_list'))
+    return render_template('admin/experience_form.html', experience=experience)
+
+@admin_bp.route('/experiences/delete/<int:id>', methods=['POST'])
+@login_required
+def experience_delete(id):
+    experience = Experience.query.get_or_404(id)
+    db.session.delete(experience)
+    db.session.commit()
+    flash('Experience deleted!', 'success')
+    return redirect(url_for('admin.experiences_list'))
 # ═════════════════════════════════════════════════════════════
 # BLOG
 # ═════════════════════════════════════════════════════════════

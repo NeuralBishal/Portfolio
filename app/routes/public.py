@@ -8,6 +8,7 @@ from app.models import (
     Skill,
     Education,
     Certification,
+    Experience,
     LearningItem,
     BlogPost,
     ContactMessage,
@@ -25,12 +26,15 @@ def index():
     resources = Resource.query.order_by(
         Resource.display_order, Resource.id.desc()
     ).limit(2).all()
+    experiences = Experience.query.order_by(
+        Experience.display_order.asc()).all()
     return render_template(
         "index.html",
         page=None,
         cfg=cfg,
         projects=projects,
         resources=resources,
+        experiences=experiences,
     )
 
 
@@ -50,7 +54,6 @@ def resources():
         Resource.display_order, Resource.id.desc()
     ).all()
     return render_template("resources.html", page="Resources", cfg=SiteConfig.get(), resources=all_resources)
-
 
 @public_bp.route("/skills")
 def skills():
