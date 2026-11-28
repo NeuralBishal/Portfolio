@@ -11,9 +11,17 @@ class Config:
     SECRET_KEY = os.environ.get("SECRET_KEY", "dev-secret-change-me")
 
     # Database — Neon in production, SQLite for quick local dev if needed
-    SQLALCHEMY_DATABASE_URI = os.environ.get(
+    _db_url = os.environ.get(
         "DATABASE_URL", "sqlite:///" + os.path.join(basedir, "instance", "portfolio.db")
     )
+    
+    # Fix for SQLAlchemy driver mismatch (forces psycopg2)
+    if _db_url.startswith("postgres://"):
+        _db_url = _db_url.replace("postgres://", "postgresql://", 1)
+    elif _db_url.startswith("postgresql+psycopg://"):
+        _db_url = _db_url.replace("postgresql+psycopg://", "postgresql://", 1)
+
+    SQLALCHEMY_DATABASE_URI = _db_url
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     SQLALCHEMY_ENGINE_OPTIONS = {
         "pool_pre_ping": True,   # Neon drops idle connections — this reconnects
