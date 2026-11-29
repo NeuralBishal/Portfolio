@@ -4,10 +4,8 @@
 
 Dynamic personal portfolio built with Flask, PostgreSQL (Neon), and Cloudflare R2.
 
-![Portfolio screenshot](https://myportfolio-evum.onrender.com/static/img/og-preview.png)
-
-> Replace the screenshot URL above with an actual image once you upload one to R2 (or delete the line).
-
+![Portfolio screenshot](<img width="1680" height="1050" alt="Screenshot 2026-11-29 at 5 46 59 AM" src="https://github.com/user-attachments/assets/c377e8b4-2eac-44b2-8353-8b87b1129dcc" />
+)
 ---
 
 ## Stack
