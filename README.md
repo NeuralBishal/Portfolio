@@ -2,7 +2,7 @@
 
 A fully dynamic, self-hosted personal portfolio and content management system (CMS) built from scratch. It features a custom admin dashboard for managing projects, experience, skills, and blog posts, backed by a cloud PostgreSQL database and object storage.
 
-https://assets/frontpage.png
+![Portfolio Screenshot](assets/frontpage.png)
 
 🏗️ Architecture & Stack
 
