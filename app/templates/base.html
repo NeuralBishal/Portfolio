@@ -21,7 +21,8 @@
             <li><a href="{{ url_for('public.resources') }}">Resources</a></li>
             <li><a href="{{ url_for('public.skills') }}">Skills</a></li>
             <li><a href="{{ url_for('public.education') }}">Education</a></li>
-            <li><a href="{{ url_for('public.index') }}#experience">Experience</a></li>
+            <!-- FIXED: Link to the standalone Experience page -->
+            <li><a href="{{ url_for('public.experiences') }}">Experience</a></li>
             <li><a href="{{ url_for('public.blog') }}">Blog</a></li>
             <li><a href="{{ url_for('public.contact') }}">Contact</a></li>
         </ul>
@@ -56,7 +57,8 @@
                 <ul>
                     <li><a href="{{ url_for('public.projects') }}">Projects</a></li>
                     <li><a href="{{ url_for('public.resources') }}">Resources</a></li>
-                    <li><a href="{{ url_for('public.index') }}#experience">Experience</a></li>
+                    <!-- FIXED: Link to the standalone Experience page -->
+                    <li><a href="{{ url_for('public.experiences') }}">Experience</a></li>
                     <li><a href="{{ url_for('public.blog') }}">Blog</a></li>
                     <li><a href="{{ url_for('public.contact') }}">Contact</a></li>
                 </ul>
@@ -72,7 +74,7 @@
             </div>
         </div>
         <div class="footer__bottom">
-            <span>&copy;  2026  Bishal Majumdar. All rights reserved.</span>
+            <span>&copy; 2026 Bishal Majumdar. All rights reserved.</span>
             <span>Built with Flask + Neon + Cloudflare R2</span>
         </div>
     </div>

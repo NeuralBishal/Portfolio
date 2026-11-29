@@ -77,6 +77,16 @@ def education():
         learning=learning,
     )
 
+@public_bp.route("/experiences")
+def experiences():
+    exp_list = Experience.query.order_by(Experience.display_order.asc()).all()
+    return render_template(
+        "experiences.html", 
+        page="Experience", 
+        cfg=SiteConfig.get(), 
+        experiences=exp_list
+    )
+
 @public_bp.route("/blog")
 def blog():
     posts = (
